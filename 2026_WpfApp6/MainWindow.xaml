@@ -5,8 +5,34 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_2026_WpfApp6"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
+        Title="AQI空氣品質監測 ver1" Height="1000" Width="1300">
+    <Grid Cursor="">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="600*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250*"/>
+            <ColumnDefinition Width="5"/>
+            <ColumnDefinition Width="600*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" Height="80" Background="AliceBlue">
+            <Label Content="AQI空氣品質監測網址" FontSize="16" FontWeight="Bold" Foreground="DarkBlue" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="30,0,0,0"/>
+            <TextBox x:Name="URLTextBOx" Width="800" Height="40" Margin="10,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalContentAlignment="Center"/>
+            <Button x:Name="GetAqiButton" Content="取得AQI資料" Width="100" Height="40" Margin="10,0,0,0" FontSize="16"/> 
+        </StackPanel>
+        <Border Grid.Row="1" Margin="2" BorderBrush="Red" BorderThickness="1">
+            <DataGrid/>
+        </Border>
+        <GridSplitter Grid.Row="1" Grid.Column="1" Width="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="Gray"/>
+        <Border Grid.Row="1" Grid.Column="2" Margin="2" BorderBrush="Blue" BorderThickness="1">
+            <WrapPanel/>
+        </Border>
+        <StatusBar Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Background="LightGray">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTextBlock" Text="狀態訊息" FontSize="14"/>
+            </StatusBarItem>
+        </StatusBar>
     </Grid>
 </Window>
